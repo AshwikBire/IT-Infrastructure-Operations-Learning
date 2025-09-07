@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IT Infrastructure & Operations Learning Platform</title>
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<style>
+  /* Reset & Base Styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0c2c5e 0%, #08315e 100%);
+    margin: 0;
+    padding: 0;
+    color: #e0e0e0;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header Styling */
+  header {
+    background: linear-gradient(135deg, #0c2c5e, #08315e);
+    color: #fff;
+    padding: 1.2em 2em;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+  header h1 i {
+    margin-right: 12px;
+    color: #4fc3f7;
+    font-size: 1.2em;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .nav-btn {
+    background: rgba(25, 118, 210, 0.7);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  .nav-btn:hover {
+    background: rgba(25, 118, 210, 0.9);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  }
+  .nav-btn.active {
+    background: #0d47a1;
+    box-shadow: 0 0 0 2px #64b5f6 inset;
+  }
+
+  /* Main Content */
+  main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 25px;
+  }
+  section {
+    display: none;
+    background: linear-gradient(to bottom, #1a2c4f, #152642);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    margin-bottom: 35px;
+    animation: fadeIn 0.8s ease-in-out;
+    border: 1px solid #2a4b8d;
+  }
+  section.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 2.2em;
+    color: #64b5f6;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #2a4b8d;
+  }
+  h2 i {
+    margin-right: 12px;
+    color: #4fc3f7;
+  }
+  h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    color: #81d4fa;
+  }
+  h4 {
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-size: 1.2em;
+    color: #4fc3f7;
+  }
+  p {
+    margin: 12px 0;
+    font-size: 1.1em;
+    line-height: 1.7;
+  }
+  ul, ol {
+    padding-left: 25px;
+  }
+  li {
+    margin: 10px 0;
+    line-height: 1.6;
+  }
+  .resource-box {
+    background: rgba(25, 118, 210, 0.15);
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    border-left: 4px solid #1976d2;
+    transition: transform 0.3s ease;
+  }
+  .resource-box:hover {
+    transform: translateX(5px);
+  }
+  a {
+    color: #81d4fa;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  a:hover {
+    color: #29b6f6;
+    text-decoration: underline;
+  }
+  iframe, video {
+    width: 100%;
+    max-height: 500px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin: 15px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border: 1px solid #2a4b8d;
+  }
+  
+  /* Card styles for modules */
+  .card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin: 20px 0;
+  }
+  .card {
+    background: rgba(33, 66, 117, 0.4);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #2a4b8d;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+  
+  /* Footer styles */
+  footer {
+    text-align: center;
+    padding: 1.5em;
+    background-color: #051a33;
+    color: #e0e0e0;
+    font-size: 0.95em;
+    margin-top: 40px;
+    border-top: 1px solid #2a4b8d;
+  }
+  
+  /* Responsive adjustments */
+  @media(max-width: 768px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1em;
+    }
+    nav {
+      margin-top: 15px;
+      justify-content: flex-start;
+    }
+    .nav-btn {
+      margin-bottom: 8px;
+    }
+    main {
+      padding: 0 15px;
+    }
+    section {
+      padding: 20px;
+    }
+    .card-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* Highlight style */
+  .highlight {
+    background: rgba(25, 118, 210, 0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #4fc3f7;
+  }
+  
+  /* Step-by-step tutorial styling */
+  .step {
+    counter-increment: step-counter;
+    margin-bottom: 30px;
+    padding-left: 50px;
+    position: relative;
+  }
+  .step:before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #1976d2;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  /* Chatbot styles */
+  .chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+  }
+  .chatbot-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #1976d2;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+  }
+  .chatbot-button:hover {
+    background: #1565c0;
+    transform: scale(1.1);
+  }
+  .chatbot-window {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 350px;
+    height: 450px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chatbot-header {
+    background: #0c2c5e;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chatbot-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f5f5f5;
+  }
+  .message {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 80%;
+  }
+  .bot-message {
+    background: #e3f2fd;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+  }
+  .user-message {
+    background: #1976d2;
+    color: white;
+    align-self: flex-end;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+  }
+  .chatbot-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+    background: white;
+  }
+  .chatbot-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+  }
+  .chatbot-input button {
+    margin-left: 10px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    cursor: pointer;
+  }
+
+  /* Quiz styles */
+  .quiz-container {
+    margin: 20px 0;
+  }
+  .question {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+  }
+  @media (max-width: 768px) {
+    .options {
+      grid-template-columns: 1fr;
+    }
+  }
+  .option {
+    background: rgba(25, 118, 210, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .option:hover {
+    background: rgba(25, 118, 210, 0.4);
+  }
+  .option.selected {
+    background: rgba(25, 118, 210, 0.8);
+  }
+  .option.correct {
+    background: rgba(76, 175, 80, 0.8);
+  }
+  .option.incorrect {
+    background: rgba(244, 67, 54, 0.8);
+  }
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  .quiz-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .quiz-btn:hover {
+    background: #1565c0;
+  }
+  .quiz-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+  .quiz-results {
+    text-align: center;
+    padding: 30px;
+  }
+  .score {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #64b5f6;
+  }
+  .score-details {
+    margin-bottom: 30px;
+  }
+
+  /* Certification styles */
+  .certification-card {
+    background: rgba(33, 66, 117, 0.4);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #2a4b8d;
+  }
+  .cert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+  .cert-badge {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #0c2c5e, #1976d2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    color: white;
+  }
+  
+  /* Project styles */
+  .project-card {
+    background: rgba(33, 66, 117, 0.4);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #2a4b8d;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .project-tag {
+    background: rgba(25, 118, 210, 0.3);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><i class="fas fa-server"></i> IT Infrastructure & Operations</h1>
+  <nav>
+    <button class="nav-btn active" onclick="showSection('home')"><i class="fas fa-home"></i> Home</button>
+    <button class="nav-btn" onclick="showSection('intro')"><i class="fas fa-question-circle"></i> Overview</button>
+    <button class="nav-btn" onclick="showSection('resources')"><i class="fas fa-book"></i> Resources</button>
+    <button class="nav-btn" onclick="showSection('videos')"><i class="fas fa-video"></i> Videos</button>
+    <button class="nav-btn" onclick="showSection('modules')"><i class="fas fa-puzzle-piece"></i> Modules</button>
+    <button class="nav-btn" onclick="showSection('tutorials')"><i class="fas fa-tools"></i> Tutorials</button>
+    <button class="nav-btn" onclick="showSection('certification')"><i class="fas fa-award"></i> Certification</button>
+    <button class="nav-btn" onclick="showSection('quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
+    <button class="nav-btn" onclick="showSection('projects')"><i class="fas fa-tasks"></i> Projects</button>
+    <button class="nav-btn" onclick="showSection('about')"><i class="fas fa-user"></i> About</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h2><i class="fas fa-home"></i> Welcome to IT Infrastructure & Operations Learning Platform</h2>
+  <div class="section-content">
+    <p style="font-size:1.3em; color: #81d4fa;">Your comprehensive guide to mastering IT Infrastructure and Operations with modern technologies. Explore videos, tutorials, hands-on projects, and more to enhance your infrastructure management skills!</p>
+    
+    <div class="card-container">
+      <div class="card">
+        <h3><i class="fas fa-brain"></i> Learn Modern Infrastructure</h3>
+        <p>Master cloud computing, virtualization, networking, and security concepts.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-graduation-cap"></i> Discover Best Practices</h3>
+        <p>Learn industry-standard techniques for infrastructure management and operations.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-cogs"></i> Build Robust Systems</h3>
+        <p>Design, implement, and maintain reliable IT infrastructure solutions.</p>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-users"></i> Join the Community</h3>
+        <p>Connect with other IT professionals and experts to share knowledge and ideas.</p>
+      </div>
+    </div>
+    
+    <h3>Getting Started</h3>
+    <p>If you're new to IT infrastructure, we recommend starting with the <span class="highlight">"Overview"</span> section followed by the <span class="highlight">Modules</span>. Use the navigation menu to explore different sections based on your interests and skill level.</p>
+    
+    <h3>Latest Infrastructure Trends</h3>
+    <p>IT infrastructure is continuously evolving. Recent trends include:</p>
+    <ul>
+      <li>Hybrid and multi-cloud infrastructure management</li>
+      <li>AI-powered operations (AIOps)</li>
+      <li>Infrastructure as Code (IaC) and automation</li>
+      <li>Zero Trust security architecture</li>
+      <li>Edge computing and IoT infrastructure</li>
+    </ul>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-robot"></i> Infrastructure Assistant</h3>
+      <p>Need help getting started? Use our AI assistant to get answers to common infrastructure questions and guidance on your learning path.</p>
+      <button class="quiz-btn" onclick="openChatbot()"><i class="fas fa-comments"></i> Open Assistant</button>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="intro">
+  <h2><i class="fas fa-question-circle"></i> What is IT Infrastructure & Operations?</h2>
+  <div class="section-content">
+    <p>IT Infrastructure and Operations (I&O) refers to the people, processes, and technology that manage an organization's IT environment. This includes hardware, software, networking components, data centers, and the processes for managing them to deliver business value :cite[9].</p>
+    
+    <div class="card">
+      <h3>Why is IT Infrastructure Important?</h3>
+      <p>IT infrastructure forms the backbone of modern organizations, enabling:</p>
+      <ul>
+        <li><strong>Business operations</strong> and service delivery</li>
+        <li><strong>Digital transformation</strong> initiatives</li>
+        <li><strong>Data management</strong> and analytics capabilities</li>
+        <li><strong>Security</strong> and compliance requirements</li>
+        <li><strong>Scalability</strong> and business growth</li>
+      </ul>
+    </div>
+    
+    <h3>Key Components of IT Infrastructure</h3>
+    <div class="card-container">
+      <div class="card">
+        <h4><i class="fas fa-server"></i> Hardware Infrastructure</h4>
+        <p>Physical components including servers, data centers, switches, and other on-premises equipment that support IT services :cite[9].</p>
+      </div>
+      <div class="card">
+        <h4><i class="fas fa-cloud"></i> Cloud Computing</h4>
+        <p>Public, private, and hybrid cloud solutions that provide flexible, scalable infrastructure resources :cite[9].</p>
+      </div>
+      <div class="card">
+        <h4><i class="fas fa-network-wired"></i> Networking</h4>
+        <p>LAN and WAN connectivity, network security appliances, and communication infrastructure :cite[9].</p>
+      </div>
+    </div>
+    
+    <h3>IT Operations Management</h3>
+    <p>IT operations management involves the administration and management of technology infrastructure, including:</p>
+    <ul>
+      <li><strong>Monitoring and maintenance</strong> of systems and networks</li>
+      <li><strong>Incident and problem management</strong> to ensure service continuity</li>
+      <li><strong>Change management</strong> processes for infrastructure modifications</li>
+      <li><strong>Capacity planning</strong> and performance optimization</li>
+      <li><strong>Disaster recovery</strong> and business continuity planning</li>
+    </ul>
+    
+    <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Modern data center infrastructure" />
+    
+    <div class="resource-box">
+      <h3>Career Opportunities</h3>
+      <p>IT infrastructure and operations professionals are in high demand for roles such as Systems Administrator, Network Engineer, Cloud Architect, DevOps Engineer, and IT Operations Manager. The field offers diverse career paths with competitive salaries and opportunities for advancement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <h2><i class="fas fa-book"></i> Curated Resources & References</h2>
+  <div class="section-content">
+    <p>Explore this carefully selected collection of IT infrastructure and operations resources to accelerate your learning journey:</p>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-file-alt"></i> Official Documentation & Guides</h3>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/training/powerplatform/" target="_blank">Microsoft Power Platform Training</a> - Official Microsoft learning resources :cite[1]</li>
+        <li><a href="https://academy.nvidia.com/en/course/ai-infrastructure-operations-fundamentals/" target="_blank">NVIDIA AI Infrastructure Fundamentals</a> - AI infrastructure course :cite[7]</li>
+        <li><a href="https://learn.microsoft.com/en-us/training/paths/connect-finance-operations/" target="_blank">Connect to Finance and Operations Apps</a> - Microsoft integration guide :cite[8]</li>
+      </ul>
+    </div>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-book-open"></i> Books & Comprehensive Guides</h3>
+      <ul>
+        <li><a href="https://www.skillsoft.com/area/infrastructure-operations-5c9c4490-dcc2-11e6-b53c-c991ff5fe8a1" target="_blank">Skillsoft Infrastructure & Operations</a> - Courses and training materials :cite[2]</li>
+        <li><a href="https://learning.linkedin.com/content-library/online-technical-courses/it-infrastructure-training" target="_blank">LinkedIn IT Infrastructure Training</a> - Professional development resources :cite[9]</li>
+        <li>"Site Reliability Engineering: How Google Runs Production Systems" - Industry best practices</li>
+      </ul>
+    </div>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-graduation-cap"></i> Courses & Training</h3>
+      <ul>
+        <li><a href="https://www.coursera.org/learn/ai-infrastructure-operations-fundamentals" target="_blank">AI Infrastructure and Operations Fundamentals</a> - Coursera specialization :cite[4]</li>
+        <li><a href="https://www.usemotion.com/blog/operations-management-software.html" target="_blank">Operations Management Software Guide</a> - Software comparison resource :cite[10]</li>
+        <li><a href="https://www.process.st/operations-management-apps/" target="_blank">Operations Management Apps</a> - Tool recommendations and reviews :cite[5]</li>
+      </ul>
+    </div>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-users"></i> Community & Support</h3>
+      <ul>
+        <li><a href="https://www.reddit.com/r/sysadmin/" target="_blank">r/sysadmin</a> - Reddit community for system administrators</li>
+        <li><a href="https://www.reddit.com/r/devops/" target="_blank">r/devops</a> - DevOps community discussions</li>
+        <li><a href="https://techcommunity.microsoft.com/" target="_blank">Microsoft Tech Community</a> - Official Microsoft community forums</li>
+        <li><a href="https://stackoverflow.com/questions/tagged/infrastructure" target="_blank">Stack Overflow Infrastructure Questions</a> - Technical Q&A for infrastructure topics</li>
+      </ul>
+    </div>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-tools"></i> Tools & Software</h3>
+      <ul>
+        <li><a href="https://www.process.st/" target="_blank">Process Street</a> - Workflow automation platform :cite[5]</li>
+        <li><a href="https://www.atlassian.com/software/jira" target="_blank">Jira</a> - Project management and issue tracking :cite[10]</li>
+        <li><a href="https://www.smartsheet.com/" target="_blank">Smartsheet</a> - Work execution platform :cite[10]</li>
+        <li><a href="https://www.salesforce.com/products/platform/products/slack/" target="_blank">Slack</a> - Team collaboration tool :cite[5]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <h2><i class="fas fa-video"></i> Video Tutorials</h2>
+  <div class="section-content">
+    <p>Watch these curated video tutorials to enhance your IT infrastructure skills. The videos range from beginner to advanced levels, covering various aspects of infrastructure and operations management.</p>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-play-circle"></i> Beginner Tutorials</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=G6r3xHJfLMA" target="_blank">IT Infrastructure Fundamentals</a> - Introduction to core infrastructure concepts</li>
+        <li><a href="https://www.youtube.com/watch?v=4D2WpVgQeYM" target="_blank">Networking Basics</a> - Understanding network infrastructure components</li>
+        <li><a href="https://www.youtube.com/watch?v=4D2WpVgQeYM" target="_blank">Cloud Computing Explained</a> - Overview of cloud service models</li>
+      </ul>
+    </div>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-server"></i> Infrastructure Management</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=4D2WpVgQeYM" target="_blank">Data Center Tour</a> - Inside a modern data center facility</li>
+        <li><a href="https://www.youtube.com/watch?v=4D2WpVgQeYM" target="_blank">Server Virtualization</a> - Implementing and managing virtual infrastructure</li>
+        <li><a href="https://www.youtube.com/watch?v=4D2WpVgQeYM" target="_blank">Storage Area Networks</a> - SAN configuration and management</li>
+      </ul>
+    </div>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-code"></i> Automation & DevOps</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=4D2WpVgQeYM" target="_blank">Infrastructure as Code</a> - Automating infrastructure deployment</li>
+        <li><a href="https://www.youtube.com/watch?v=4D2WpVgQeYM" target="_blank">CI/CD Pipelines</a> - Implementing continuous integration/delivery</li>
+        <li><a href="https://www.youtube.com/watch?v=4D2WpVgQeYM" target="_blank">Configuration Management</a> - Tools like Ansible, Puppet, and Chef</li>
+      </ul>
+    </div>
+    
+    <h3>Featured Video Tutorial</h3>
+    <p>Watch this comprehensive overview of modern IT infrastructure components:</p>
+    <iframe src="https://www.youtube.com/embed/G6r3xHJfLMA" aria-label="IT Infrastructure Overview Video" allowfullscreen title="IT Infrastructure Overview"></iframe>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="modules">
+  <h2><i class="fas fa-puzzle-piece"></i> Learning Modules</h2>
+  <div class="section-content">
+    <p>Explore these comprehensive learning modules designed to take you from IT infrastructure beginner to advanced professional. Each module builds on previous concepts to provide a structured learning path.</p>
+    
+    <div class="card">
+      <h3>1. IT Infrastructure Fundamentals</h3>
+      <p>Learn the core components of IT infrastructure:</p>
+      <ul>
+        <li>Server hardware and architectures</li>
+        <li>Networking concepts and protocols</li>
+        <li>Storage technologies (DAS, NAS, SAN)</li>
+        <li>Data center facilities and power systems</li>
+        <li>Virtualization and containerization basics</li>
+      </ul>
+      <p><strong>Key Skills:</strong> Understanding infrastructure components, basic troubleshooting, and maintenance procedures.</p>
+      <img src="https://images.unsplash.com/photo-1563207153-f403bf289096?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Server room infrastructure" />
+    </div>
+    
+    <div class="card">
+      <h3>2. Networking Infrastructure</h3>
+      <p>Master network infrastructure design and management:</p>
+      <ul>
+        <li>Network topologies and architectures</li>
+        <li>Routing and switching concepts</li>
+        <li>Network security and firewalls</li>
+        <li>Wireless networking technologies</li>
+        <li>Network monitoring and optimization</li>
+      </ul>
+      <p><strong>Key Skills:</strong> Network design, configuration, troubleshooting, and security implementation.</p>
+      <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Network infrastructure diagram" />
+    </div>
+    
+    <div class="card">
+      <h3>3. Cloud Computing</h3>
+      <p>Design and implement cloud infrastructure solutions:</p>
+      <ul>
+        <li>Cloud service models (IaaS, PaaS, SaaS)</li>
+        <li>Public, private, and hybrid cloud architectures</li>
+        <li>Cloud migration strategies</li>
+        <li>Containerization with Docker and Kubernetes</li>
+        <li>Serverless computing concepts</li>
+      </ul>
+      <p><strong>Key Skills:</strong> Cloud architecture design, deployment, and management across multiple platforms.</p>
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Cloud computing infrastructure" />
+    </div>
+    
+    <div class="resource-box">
+      <h3><i class="fas fa-lightbulb"></i> Learning Path Recommendation</h3>
+      <p>For beginners, we recommend following the modules in order. If you have specific experience already, feel free to jump to modules that address your knowledge gaps. Each module should be practiced with hands-on labs or virtual environments to reinforce learning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TUTORIAL -->
+<section id="tutorials">
+  <h2><i class="fas fa-tools"></i> Step-by-Step Tutorials</h2>
+  <div class="section-content">
+    <p>Follow these detailed, step-by-step tutorials to build practical IT infrastructure skills. Each tutorial includes explanations, commands, and best practices.</p>
+    
+    <div class="card">
+      <h3>Setting Up a Home Lab Environment</h3>
+      <ol style="counter-reset: step-counter;">
+        <li class="step">
+          <h4>Plan Your Lab Architecture</h4>
+          <p>Design a virtual lab environment that meets your learning objectives. Consider what technologies you want to practice (networking, servers, cloud services) and plan your resource allocation accordingly.</p>
+          <p><strong>Tip:</strong> Start simple with 2-3 virtual machines and expand as needed.</p>
+          <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Virtual lab environment diagram" />
+        </li>
+        
+        <li class="step">
+          <h4>Choose Virtualization Software</h4>
+          <p>Select and install virtualization software such as VMware Workstation, VirtualBox, or Hyper-V. These platforms allow you to run multiple virtual machines on a single physical host.</p>
+          <p>Configure your virtualization software with appropriate resource allocation (CPU, memory, storage) for your lab environment.</p>
+          <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Virtualization software interface" />
+        </li>
+        
+        <li class="step">
+          <h4>Install Operating Systems</h4>
+          <p>Create virtual machines and install operating systems that you'll use in your lab. Common choices include:</p>
+          <ul>
+            <li>Windows Server for domain services</li>
+            <li>Linux distributions (Ubuntu, CentOS) for services</li>
+            <li>Specialized network appliance images</li>
+          </ul>
+          <img src="https://images.unsplash.com/photo-1563207153-f403bf289096?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Operating system installation" />
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATION -->
+<section id="certification">
+  <h2><i class="fas fa-award"></i> Certification Paths</h2>
+  <div class="section-content">
+    <p>Industry certifications validate your IT infrastructure skills and can enhance your career prospects. Here are the most valuable certifications for infrastructure professionals :cite[9]:</p>
+    
+    <div class="certification-card">
+      <div class="cert-header">
+        <h3>CompTIA Infrastructure Pathway</h3>
+        <div class="cert-badge">
+          <i class="fas fa-network-wired"></i>
+        </div>
+      </div>
+      <p>The CompTIA infrastructure pathway provides foundational to advanced certifications covering core infrastructure technologies.</p>
+      
+      <h4>Recommended Certification Path</h4>
+      <ul>
+        <li>CompTIA ITF+ (IT Fundamentals) - Absolute beginners</li>
+        <li>CompTIA A+ - Core hardware and software skills</li>
+        <li>CompTIA Network+ - Networking concepts and practices</li>
+        <li>CompTIA Server+ - Server administration and maintenance</li>
+        <li>CompTIA Security+ - Security concepts and best practices</li>
+      </ul>
+      
+      <h4>Preparation Resources</h4>
+      <ul>
+        <li><a href="https://www.comptia.org/certifications" target="_blank">Official CompTIA Certification Page</a></li>
+        <li>CompTIA CertMaster Learning training platforms</li>
+        <li>Exam objectives and practice tests</li>
+      </ul>
+    </div>
+    
+    <div class="certification-card">
+      <div class="cert-header">
+        <h3>Cloud certifications</h3>
+        <div class="cert-badge">
+          <i class="fas fa-cloud"></i>
+        </div>
+      </div>
+      <p>Cloud certifications demonstrate expertise in specific cloud platforms, which is essential for modern infrastructure roles.</p>
+      
+      <h4>Popular Cloud Certifications</h4>
+      <ul>
+        <li>AWS Certified Solutions Architect</li>
+        <li>Microsoft Azure Administrator (AZ-104)</li>
+        <li>Google Cloud Associate Engineer</li>
+        <li>Cloud Security Professional (CCSP)</li>
+      </ul>
+      
+      <h4>Preparation Tips</h4>
+      <ul>
+        <li>Gain hands-on experience with free tier accounts</li>
+        <li>Complete official learning paths from cloud providers</li>
+        <li>Practice with real-world scenarios and case studies</li>
+        <li>Join study groups and forums</li>
+      </ul>
+    </div>
+    
+    <div class="resource-box">
+      <h3>Certification Strategy</h3>
+      <p>When planning your certification path:</p>
+      <ul>
+        <li>Align certifications with your career goals and current role</li>
+        <li>Consider your organization's technology stack</li>
+        <li>Balance between vendor-specific and vendor-neutral certifications</li>
+        <li>Schedule exams when you consistently score above 85% on practice tests</li>
+        <li>Maintain certifications through continuing education</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZZES -->
+<section id="quizzes">
+  <h2><i class="fas fa-question-circle"></i> IT Infrastructure Quizzes</h2>
+  <div class="section-content">
+    <p>Test your IT infrastructure knowledge with these comprehensive quizzes. Each quiz covers different aspects of infrastructure and operations, from basic concepts to advanced techniques.</p>
+    
+    <div class="quiz-container">
+      <div id="quiz-selection">
+        <h3>Select a Quiz</h3>
+        <div class="options">
+          <div class="option" onclick="startQuiz('basic')">
+            <h4>Basic Concepts</h4>
+            <p>10 questions covering fundamental IT infrastructure concepts</p>
+          </div>
+          <div class="option" onclick="startQuiz('networking')">
+            <h4>Networking</h4>
+            <p>10 questions on networking infrastructure</p>
+          </div>
+          <div class="option" onclick="startQuiz('cloud')">
+            <h4>Cloud Computing</h4>
+            <p>10 questions on cloud infrastructure</p>
+          </div>
+          <div class="option" onclick="startQuiz('security')">
+            <h4>Security</h4>
+            <p>10 questions on infrastructure security</p>
+          </div>
+          <div class="option" onclick="startQuiz('advanced')">
+            <h4>Advanced Topics</h4>
+            <p>10 questions on advanced infrastructure concepts</p>
+          </div>
+        </div>
+      </div>
+      
+      <div id="quiz-interface" style="display: none;">
+        <div class="question">
+          <h3 id="question-text">Question will appear here</h3>
+          <div class="options" id="options-container">
+            <!-- Options will be inserted here -->
+          </div>
+        </div>
+        
+        <div class="quiz-nav">
+          <button class="quiz-btn" id="prev-btn" onclick="prevQuestion()" disabled>Previous</button>
+          <span id="question-counter">Question 1 of 10</span>
+          <button class="quiz-btn" id="next-btn" onclick="nextQuestion()">Next</button>
+        </div>
+      </div>
+      
+      <div id="quiz-results" style="display: none;">
+        <div class="quiz-results">
+          <h3>Quiz Results</h3>
+          <div class="score" id="final-score">8/10</div>
+          <div class="score-details" id="score-details">
+            <p>You answered 8 out of 10 questions correctly.</p>
+            <p>Your performance: <strong>80%</strong></p>
+          </div>
+          <button class="quiz-btn" onclick="resetQuiz()">Take Another Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2><i class="fas fa-tasks"></i> Hands-On Projects</h2>
+  <div class="section-content">
+    <p>Apply your IT infrastructure knowledge with these practical projects. Each project is designed to help you build real-world skills and create portfolio pieces to demonstrate your capabilities.</p>
+    
+    <div class="project-card">
+      <h3>Home Lab Implementation</h3>
+      <p>Build a functional home lab to practice infrastructure skills without enterprise hardware.</p>
+      
+      <div class="project-tags">
+        <span class="project-tag">Virtualization</span>
+        <span class="project-tag">Networking</span>
+        <span class="project-tag">Servers</span>
+      </div>
+      
+      <h4>Project Steps</h4>
+      <ol>
+        <li>Design a lab architecture with multiple virtual networks</li>
+        <li>Configure virtualization software (VMware, VirtualBox, or Hyper-V)</li>
+        <li>Deploy Windows and Linux virtual machines</li>
+        <li>Create a domain environment with Active Directory</li>
+        <li>Implement basic network services (DNS, DHCP)</li>
+        <li>Configure storage solutions</li>
+        <li>Set up monitoring and backup systems</li>
+      </ol>
+      
+      <h4>Skills Developed</h4>
+      <ul>
+        <li>Virtualization platform management</li>
+        <li>Network configuration and segmentation</li>
+        <li>Server deployment and configuration</li>
+        <li>Directory services implementation</li>
+        <li>Basic monitoring and maintenance</li>
+      </ul>
+    </div>
+    
+    <div class="project-card">
+      <h3>Cloud Infrastructure Deployment</h3>
+      <p>Design and deploy infrastructure in a public cloud environment using Infrastructure as Code.</p>
+      
+      <div class="project-tags">
+        <span class="project-tag">Cloud</span>
+        <span class="project-tag">Automation</span>
+        <span class="project-tag">Security</span>
+      </div>
+      
+      <h4>Project Steps</h4>
+      <ol>
+        <li>Create a free tier cloud account (AWS, Azure, or GCP)</li>
+        <li>Design a cloud architecture for a web application</li>
+        <li>Implement infrastructure using Terraform or CloudFormation</li>
+        <li>Configure virtual networks and security groups</li>
+        <li>Deploy compute instances and storage solutions</li>
+        <li>Implement monitoring and alerting</li>
+        <li>Test disaster recovery procedures</li>
+      </ol>
+      
+      <h4>Skills Developed</h4>
+      <ul>
+        <li>Cloud platform proficiency</li>
+        <li>Infrastructure as Code practices</li>
+        <li>Cloud security implementation</li>
+        <li>Automation and scripting</li>
+        <li>Monitoring and optimization</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2><i class="fas fa-user"></i> About This Platform</h2>
+  <div class="section-content">
+    <p>This IT Infrastructure & Operations Learning Platform is created to help IT professionals, system administrators, and anyone interested in infrastructure technologies master modern IT infrastructure through comprehensive, structured learning materials.</p>
+    
+    <div class="card">
+      <h3>Our Mission</h3>
+      <p>To provide high-quality, accessible learning resources that empower individuals and organizations to design, implement, and maintain robust IT infrastructure solutions that drive business value.</p>
+    </div>
+    
+    <h3>What You'll Find Here</h3>
+    <ul>
+      <li><strong>Structured Learning Paths:</strong> From beginner to advanced topics</li>
+      <li><strong>Practical Examples:</strong> Real-world scenarios and use cases</li>
+      <li><strong>Best Practices:</strong> Industry-standard techniques and methodologies</li>
+      <li><strong>Community Resources:</strong> Links to active communities for support and networking</li>
+      <li><strong>Regular Updates:</strong> Content is regularly updated to reflect the latest infrastructure trends</li>
+    </ul>
+    
+    <div class="resource-box">
+      <h3>Connect With Me</h3>
+      <p>Created by IT Infrastructure Professionals. Connect with us on <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a> for collaborations, questions, or feedback about this platform.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer with LinkedIn link -->
+<footer>
+  <p>© 2025 IT Infrastructure & Operations Learning Platform | Connect on <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" style="color:#81c784;">LinkedIn</a></p>
+</footer>
+
+<!-- Chatbot Container -->
+<div class="chatbot-container">
+  <button class="chatbot-button" onclick="toggleChatbot()">
+    <i class="fas fa-robot"></i>
+  </button>
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">
+      <h3>Infrastructure Assistant</h3>
+      <button onclick="toggleChatbot()" style="background: none; border: none; color: white; cursor: pointer;">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="message bot-message">
+        Hello! I'm your IT infrastructure assistant. How can I help you today?
+      </div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="userInput" placeholder="Type your question here...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Section toggle function
+  function showSection(id) {
+    // Hide all sections
+    document.querySelectorAll('section').forEach(sec => {
+      sec.classList.remove('active');
+    });
+    
+    // Show the selected section
+    document.getElementById(id).classList.add('active');
+    
+    // Update active tab button
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    
+    // Find the button that triggered this and add active class
+    event.target.classList.add('active');
+  }
+
+  // Set the home section as active by default when page loads
+  document.addEventListener('DOMContentLoaded', function() {
+    showSection('home');
+  });
+
+  // Chatbot functionality
+  function toggleChatbot() {
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+  }
+
+  function openChatbot() {
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    chatbotWindow.style.display = 'flex';
+  }
+
+  function sendMessage() {
+    const userInput = document.getElementById('userInput');
+    const message = userInput.value.trim();
+    
+    if (message === '') return;
+    
+    // Add user message
+    const messagesContainer = document.getElementById('chatbotMessages');
+    const userMessageElement = document.createElement('div');
+    userMessageElement.className = 'message user-message';
+    userMessageElement.textContent = message;
+    messagesContainer.appendChild(userMessageElement);
+    
+    // Clear input
+    userInput.value = '';
+    
+    // Scroll to bottom
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    
+    // Generate bot response
+    setTimeout(() => {
+      const botResponse = generateResponse(message);
+      const botMessageElement = document.createElement('div');
+      botMessageElement.className = 'message bot-message';
+      botMessageElement.textContent = botResponse;
+      messagesContainer.appendChild(botMessageElement);
+      
+      // Scroll to bottom
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }, 500);
+  }
+
+  function generateResponse(message) {
+    const lowerMessage = message.toLowerCase();
+    
+    if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+      return "Hello! How can I assist you with IT infrastructure today?";
+    } else if (lowerMessage.includes('tutorial') || lowerMessage.includes('learn') || lowerMessage.includes('beginner')) {
+      return "I recommend starting with the 'Overview' section, then moving to the Modules. You can find these in the navigation menu.";
+    } else if (lowerMessage.includes('certification') || lowerMessage.includes('certificate')) {
+      return "Popular IT infrastructure certifications include CompTIA Server+, AWS Solutions Architect, and Microsoft Azure Administrator. Check the Certification section for details.";
+    } else if (lowerMessage.includes('network') || lowerMessage.includes('networking')) {
+      return "Networking is covered in Module 2. You'll learn about network architectures, protocols, and security.";
+    } else if (lowerMessage.includes('cloud')) {
+      return "Cloud computing is covered in Module 3. You'll learn about different cloud models, deployment strategies, and management tools.";
+    } else if (lowerMessage.includes('project') || lowerMessage.includes('lab')) {
+      return "Hands-on projects are available in the Projects section. These include building a home lab and deploying cloud infrastructure.";
+    } else if (lowerMessage.includes('hardware') || lowerMessage.includes('server')) {
+      return "Hardware fundamentals are covered in Module 1. You'll learn about server architectures, storage systems, and data center components.";
+    } else {
+      return "I'm not sure I understand. Could you please rephrase your question? I can help with infrastructure concepts, tutorials, certifications, and more.";
+    }
+  }
+
+  // Quiz functionality
+  const quizData = {
+    'basic': [
+      {
+        question: "What is the primary purpose of IT infrastructure?",
+        options: [
+          "To develop software applications",
+          "To provide the foundation for IT services and business operations",
+          "To manage human resources",
+          "To handle marketing campaigns"
+        ],
+        correct: 1
+      },
+      {
+        question: "Which of these is a core component of IT infrastructure?",
+        options: [
+          "Social media accounts",
+          "Server hardware",
+          "Customer satisfaction surveys",
+          "Brand logos"
+        ],
+        correct: 1
+      },
+      {
+        question: "What does virtualization allow you to do?",
+        options: [
+          "Run multiple operating systems on a single physical server",
+          "Increase internet speed",
+          "Convert analog signals to digital",
+          "Improve battery life of devices"
+        ],
+        correct: 0
+      },
+      {
+        question: "Which is NOT a type of cloud service model?",
+        options: [
+          "IaaS (Infrastructure as a Service)",
+          "PaaS (Platform as a Service)",
+          "SaaS (Software as a Service)",
+          "HaaS (Hardware as a Service)"
+        ],
+        correct: 3
+      },
+      {
+        question: "What is the main purpose of a data center?",
+        options: [
+          "To store paper documents",
+          "To house computer systems and associated components",
+          "To serve as a meeting room for IT staff",
+          "To display company achievements"
+        ],
+        correct: 1
+      }
+    ],
+    'networking': [
+      {
+        question: "What does LAN stand for?",
+        options: [
+          "Local Area Network",
+          "Large Access Node",
+          "Logical Application Network",
+          "Linked Area Nodes"
+        ],
+        correct: 0
+      },
+      {
+        question: "Which protocol is used for sending email?",
+        options: [
+          "FTP",
+          "SMTP",
+          "HTTP",
+          "SNMP"
+        ],
+        correct: 1
+      },
+      {
+        question: "What is the purpose of a router?",
+        options: [
+          "To connect multiple networks and forward data packets between them",
+          "To provide wireless connectivity to devices",
+          "To store website content",
+          "To protect against viruses"
+        ],
+        correct: 0
+      },
+      {
+        question: "Which of these is a private IP address range?",
+        options: [
+          "192.168.0.0 - 192.168.255.255",
+          "100.64.0.0 - 100.127.255.255",
+          "172.16.0.0 - 172.31.255.255",
+          "All of the above"
+        ],
+        correct: 3
+      },
+      {
+        question: "What is the main function of a firewall?",
+        options: [
+          "To monitor and control incoming and outgoing network traffic",
+          "To increase network speed",
+          "To store backup data",
+          "To manage user passwords"
+        ],
+        correct: 0
+      }
+    ]
+    // Additional quiz data would be added here for other categories
+  };
+
+  let currentQuiz = null;
+  let currentQuestionIndex = 0;
+  let userAnswers = [];
+
+  function startQuiz(quizType) {
+    currentQuiz = quizType;
+    currentQuestionIndex = 0;
+    userAnswers = [];
+    
+    document.getElementById('quiz-selection').style.display = 'none';
+    document.getElementById('quiz-interface').style.display = 'block';
+    
+    showQuestion();
+  }
+
+  function showQuestion() {
+    const questionData = quizData[currentQuiz][currentQuestionIndex];
+    document.getElementById('question-text').textContent = questionData.question;
+    
+    const optionsContainer = document.getElementById('options-container');
+    optionsContainer.innerHTML = '';
+    
+    questionData.options.forEach((option, index) => {
+      const optionElement = document.createElement('div');
+      optionElement.className = 'option';
+      optionElement.textContent = option;
+      optionElement.onclick = () => selectOption(index);
+      optionsContainer.appendChild(optionElement);
+    });
+    
+    document.getElementById('question-counter').textContent = `Question ${currentQuestionIndex + 1} of ${quizData[currentQuiz].length}`;
+    
+    // Update navigation buttons
+    document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
+    document.getElementById('next-btn').textContent = currentQuestionIndex === quizData[currentQuiz].length - 1 ? 'Finish' : 'Next';
+  }
+
+  function selectOption(optionIndex) {
+    userAnswers[currentQuestionIndex] = optionIndex;
+    
+    // Visual feedback
+    const options = document.querySelectorAll('#options-container .option');
+    options.forEach((option, index) => {
+      option.classList.remove('selected', 'correct', 'incorrect');
+      if (index === optionIndex) {
+        option.classList.add('selected');
+      }
+    });
+  }
+
+  function nextQuestion() {
+    if (currentQuestionIndex < quizData[currentQuiz].length - 1) {
+      currentQuestionIndex++;
+      showQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentQuestionIndex > 0) {
+      currentQuestionIndex--;
+      showQuestion();
+    }
+  }
+
+  function showResults() {
+    document.getElementById('quiz-interface').style.display = 'none';
+    document.getElementById('quiz-results').style.display = 'block';
+    
+    let correctCount = 0;
+    quizData[currentQuiz].forEach((question, index) => {
+      if (userAnswers[index] === question.correct) {
+        correctCount++;
+      }
+    });
+    
+    const percentage = (correctCount / quizData[currentQuiz].length) * 100;
+    document.getElementById('final-score').textContent = `${correctCount}/${quizData[currentQuiz].length}`;
+    document.getElementById('score-details').innerHTML = `
+      <p>You answered ${correctCount} out of ${quizData[currentQuiz].length} questions correctly.</p>
+      <p>Your performance: <strong>${percentage.toFixed(0)}%</strong></p>
+    `;
+  }
+
+  function resetQuiz() {
+    document.getElementById('quiz-results').style.display = 'none';
+    document.getElementById('quiz-selection').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
